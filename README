@@ -1,0 +1,105 @@
+⛓️ Blockchain Simulator in Go
+
+A simple educational blockchain implementation written in Go (Golang) to explore the core concepts behind blockchain technology.
+
+This project demonstrates how blocks, transactions, hashing, proof-of-work mining, and a basic blockchain network can be implemented from scratch without relying on external blockchain frameworks.
+
+🚀 Features
+📦 Block creation and management
+💸 Transaction handling
+🔐 SHA-256 hashing
+⛏️ Proof-of-Work mining
+🎯 Mining difficulty
+🔢 Nonce generation
+🔗 Block-to-block hash linking
+🌱 Genesis block creation
+💰 Basic transaction balance validation
+🌐 Basic blockchain network simulation
+📡 Block broadcasting between nodes
+🔄 Basic node synchronization
+🏗️ Project Structure
+
+The project is built around several core components:
+
+Transaction
+
+Represents a transfer of value between two clients.
+
+Each transaction contains:
+
+Sender
+Receiver
+Amount
+Timestamp
+Signature field
+Block
+
+Each block contains:
+
+Block index
+Timestamp
+Transactions
+Previous block hash
+Current block hash
+Nonce
+Mining difficulty
+
+Blocks are connected using the PrevHash field, creating the blockchain structure.
+
+Blockchain
+
+A blockchain is represented as a collection of blocks:
+
+type Blockchain struct {
+    Blocks []Block
+}
+Hashing
+
+Each block is hashed using the SHA-256 algorithm.
+
+The hash is calculated from important block data such as:
+
+Index
+Timestamp
+Transactions
+Previous hash
+Nonce
+
+This makes it possible to detect changes to block data.
+
+Proof of Work
+
+The project implements a basic Proof-of-Work mining mechanism.
+
+During mining, the program repeatedly changes the nonce and calculates a new SHA-256 hash until the hash satisfies the required difficulty target.
+
+Conceptually:
+
+Nonce
+  ↓
+Calculate Hash
+  ↓
+Check Difficulty
+  ↓
+Valid?
+ ├── No → Try Again
+ └── Yes → Block Mined
+Blockchain Network
+
+The project also includes a simple blockchain network simulation containing multiple nodes.
+
+When a new block is mined, it can be broadcast to the other nodes in the network.
+
+             Blockchain Network
+                    │
+        ┌───────────┼───────────┐
+        ↓           ↓           ↓
+      Node 1      Node 2      Node 3
+        ↓           ↓           ↓
+    Blockchain  Blockchain  Blockchain
+🛠️ Technologies
+Go (Golang)
+SHA-256
+Proof of Work
+Basic blockchain concepts
+Go standard library
